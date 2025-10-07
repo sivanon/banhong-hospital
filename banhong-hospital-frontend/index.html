@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โรงพยาบาลบ้านโฮ่ง - Hospital Website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --primary-color: #0056b3; /* Darker Blue */
+            --secondary-color: #20c997;
+            --light-bg: #f8f9fa;
+            --border-color: #e9ecef;
+            --text-dark: #212529;
+            --text-muted: #6c757d;
+            --card-gap: 1.5rem;
+        }
+        body { font-family: 'Sarabun', 'Inter', sans-serif; background-color: var(--light-bg); color: var(--text-dark); }
+        .page-container { padding-top: 1rem; padding-bottom: 1rem; }
+        .content-card { background-color: #fff; border-radius: 16px; border: 1px solid var(--border-color); padding: 1.5rem; margin-bottom: var(--card-gap); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .content-card:hover:not(.nav-grid-card):not(.news-grid-item):not(.service-card-wrapper) { transform: translateY(-5px); box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+        .site-header { padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .site-header .navbar-brand { font-weight: 700; font-size: 1.25rem; cursor: pointer; line-height: 1.2; }
+        .news-ticker-container { display: flex; align-items: center; background-color: var(--primary-color); color: #fff; padding: 0.75rem 1.25rem; border-radius: 12px; overflow: hidden; margin-bottom: var(--card-gap); }
+        .ticker-label { font-weight: 600; white-space: nowrap; padding-right: 1.25rem; border-right: 2px solid rgba(255, 255, 255, 0.5); }
+        .ticker-content-wrapper { flex-grow: 1; overflow: hidden; }
+        .ticker-content { display: inline-block; white-space: nowrap; animation: scroll-ticker 40s linear infinite; }
+        .ticker-content:hover { animation-play-state: paused; }
+        .ticker-item { padding: 0 1.5rem; cursor: pointer; transition: color 0.2s; }
+        .ticker-item:hover { color: var(--secondary-color); }
+        .ticker-item::after { content: '•'; margin-left: 1.5rem; opacity: 0.5; }
+        .ticker-item:last-child::after { content: ''; }
+        @keyframes scroll-ticker { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+        .director-image { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 4px solid var(--primary-color); }
+        .news-grid-item { display: flex; flex-direction: column; border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; cursor: pointer; background-color: #fff; height: 100%; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .news-grid-item:hover { transform: translateY(-5px); box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+        .news-grid-image { width: 100%; height: 200px; object-fit: cover; }
+        .news-grid-content { padding: 1.25rem; }
+        .news-grid-content p { font-weight: 600; margin-bottom: 0.25rem; font-size: 1rem; line-height: 1.4; }
+        .news-grid-content small { color: var(--text-muted); }
+        .nav-grid-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; text-decoration: none; color: var(--text-dark); padding: 1.5rem 1rem; cursor: pointer; }
+        .nav-grid-card:hover { transform: translateY(-5px); box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+        .nav-grid-card i { font-size: 2rem; margin-bottom: 1rem; color: var(--primary-color); }
+        .nav-grid-card h5 { font-weight: 600; font-size: 1rem; }
+        .section-title { margin-bottom: 1.5rem; font-weight: 600; font-size: 1.5rem; }
+        .section-subtitle { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: var(--text-dark); }
+        .search-result-item mark { background-color: #fff3cd; padding: 0.1em; }
+        .service-card-wrapper { cursor: pointer; }
+        .service-card-wrapper:hover .service-card-inner { transform: translateY(-5px); box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+        .service-card-inner, .personnel-card-inner { text-align: center; padding: 1rem; border: 1px solid var(--border-color); border-radius: 12px; height: 100%; display: flex; flex-direction: column; justify-content: center; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .service-card-inner i { font-size: 2rem; color: var(--secondary-color); }
+        .personnel-card-inner img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-left: auto; margin-right: auto; }
+        .contact-map iframe { border-radius: 12px; border: 1px solid var(--border-color); width: 100%; height: 250px; }
+        .site-footer { text-align: left; }
+        .simple-footer { text-align: center; }
+        @media (max-width: 767px) { .ticker-label { display: none; } }
+        @media (min-width: 768px) { .content-card { padding: 2rem; } .site-header { padding: 1.5rem 2rem; } .site-header .navbar-brand { font-size: 1.75rem; } }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- Mock Data (ข้อมูลส่วนอื่นๆ ยังคงไว้ก่อน) ---
+        const directorData = { name: 'นพ.คะนอง ถนอมสัตย์', title: 'ผู้อำนวยการโรงพยาบาลบ้านโฮ่ง', message: 'ในนามของโรงพยาบาลบ้านโฮ่ง ผมขอต้อนรับทุกท่านสู่เว็บไซต์ของเรา เรามุ่งมั่นที่จะเป็นเสาหลักด้านสุขภาพของชุมชน พร้อมให้บริการด้วยใจและมาตรฐานสากล เพื่อให้ทุกท่านมีสุขภาพที่ดีและยั่งยืน', img: 'https://img2.pic.in.th/pic/12d48640b77ed57da.jpg' };
+        const servicesData = [ { id: 1, icon: 'bi-hospital-fill', title: 'ER ห้องฉุกเฉิน', description: 'ให้บริการรักษาพยาบาลผู้ป่วยฉุกเฉินตลอด 24 ชั่วโมง ด้วยทีมแพทย์และพยาบาลผู้เชี่ยวชาญ พร้อมเครื่องมือที่ทันสมัย', images: ['https://placehold.co/600x400/dc3545/fff?text=Emergency+Room'] }, { id: 2, icon: 'bi-lungs-fill', title: 'วัณโรคคลินิก', description: 'ให้บริการตรวจวินิจฉัย ดูแลรักษา และให้คำปรึกษาเกี่ยวกับวัณโรคอย่างครบวงจร', images: ['https://placehold.co/600x400/ffc107/fff?text=TB+Clinic'] }, { id: 3, icon: 'bi-droplet-fill', title: 'เบาหวานคลินิก', description: 'ดูแลผู้ป่วยเบาหวานแบบองค์รวมโดยทีมสหสาขาวิชาชีพ เพื่อควบคุมระดับน้ำตาลและป้องกันภาวะแทรกซ้อน', images: ['https://placehold.co/600x400/fd7e14/fff?text=Diabetes+Clinic'] }, { id: 4, icon: 'bi-person-hearts', title: 'คลินิกฝากครรภ์', description: 'ให้บริการดูแลสตรีตั้งครรภ์ ตั้งแต่การฝากครรภ์ครั้งแรกจนถึงการดูแลหลังคลอด', images: ['https://placehold.co/600x400/d63384/fff?text=ANC+Clinic'] }, { id: 5, icon: 'bi-heart-pulse-fill', title: 'ความดันโลหิตสูงคลินิก', description: 'ตรวจวินิจฉัยและรักษาผู้ป่วยโรคความดันโลหิตสูง พร้อมให้คำแนะนำในการปฏิบัติตัว', images: ['https://placehold.co/600x400/6f42c1/fff?text=Hypertension'] }, { id: 6, icon: 'bi-people-fill', title: 'เวชกรรมชุมชน', description: 'ให้บริการส่งเสริมสุขภาพและป้องกันโรคในชุมชน รวมถึงการเยี่ยมบ้านและดูแลผู้ป่วยในพื้นที่', images: ['https://placehold.co/600x400/20c997/fff?text=Community+Med'] } ];
+        const personnelData = { director: { name: 'นพ.คะนอง ถนอมสัตย์', title: 'ผู้อำนวยการโรงพยาบาลบ้านโฮ่ง', img: 'https://img2.pic.in.th/pic/12d48640b77ed57da.jpg' }, departments: [ { name: 'กลุ่มงานการแพทย์', members: [ { name: 'นพ. สมชาย เก่งมาก', specialty: 'อายุรแพทย์', img: 'https://placehold.co/120x120/a2d2ff/333?text=Dr.A' }, { name: 'พญ. จินตนา ใจดี', specialty: 'ศัลยแพทย์', img: 'https://placehold.co/120x120/ffc8dd/333?text=Dr.B' }] }, { name: 'กลุ่มงานการพยาบาล', members: [ { name: 'นางสาวเมตตา กรุณา', specialty: 'หัวหน้าพยาบาล', img: 'https://placehold.co/120x120/fec5bb/333?text=Nurse' }] }] };
+        const navLinks = [ { id: 'newsList', title: 'ข่าวประชาสัมพันธ์', icon: 'bi-newspaper' }, { id: 'searchNews', title: 'ค้นหาข่าวสาร', icon: 'bi-search' }, { id: 'services', title: 'บริการของเรา', icon: 'bi-grid-1x2-fill' }, { id: 'personnel', title: 'บุคลากร', icon: 'bi-people-fill' }, { id: 'contact', title: 'ติดต่อเรา', icon: 'bi-telephone-fill' }, { id: 'ita', title: 'เอกสาร ITA', icon: 'bi-file-earmark-text-fill' }, { id: 'meetingSchedule', title: 'ตารางห้องประชุม', icon: 'bi-calendar-week' }, { id: 'facebook', title: 'Facebook', icon: 'bi-facebook', href: 'https://www.facebook.com/banhonghosp' }, { id: 'morprom', title: 'Line หมอพร้อม', icon: 'bi-chat-left-text-fill', href: 'https://line.me/ti/p/~@mohporm' } ];
+        const itaDataByYear = { '2568': [ { moit: 'MOIT 1: การเปิดเผยข้อมูล', subtopics: [ { id: '1.1', title: 'ข้อมูลพื้นฐาน', documents: [ { title: 'โครงสร้างหน่วยงาน', link: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' }] }] }], '2567': [ { moit: 'MOIT 1: การเปิดเผยข้อมูล (ปี 2567)', subtopics: [ { id: '1.1', title: 'ข้อมูลพื้นฐาน', documents: [ { title: 'รายงานผลการดำเนินงานประจำปี 2567', link: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' }] }] }] };
+        const initialRoomBookings = [ { id: 1, room: 'ห้องประชุม 1 (10 ที่นั่ง)', date: '2025-09-04', time: '09:00 - 11:00', bookedBy: 'ฝ่ายการตลาด' }, { id: 2, room: 'ห้องประชุมใหญ่ (100 ที่นั่ง)', date: '2025-09-04', time: '13:00 - 16:30', bookedBy: 'ฝ่ายบริหาร' } ];
+        
+        // --- Page Components ---
+
+        function App() {
+            const [currentPage, setCurrentPage] = useState('home');
+            const [selectedNews, setSelectedNews] = useState(null);
+            const [selectedService, setSelectedService] = useState(null);
+            const [allNews, setAllNews] = useState([]);
+
+            useEffect(() => {
+                const fetchNews = async () => {
+                    try {
+                        const response = await fetch('http://localhost:5000/api/news');
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
+                        }
+                        const data = await response.json();
+                        setAllNews(data);
+                    } catch (error) {
+                        console.error('Error fetching news:', error);
+                    }
+                };
+
+                fetchNews();
+            }, []);
+
+            const navigate = (page) => {
+                setCurrentPage(page);
+                setSelectedNews(null);
+                setSelectedService(null);
+                window.scrollTo(0, 0);
+            };
+            const handleNewsClick = (newsItem) => {
+                setSelectedNews(newsItem);
+                setCurrentPage('newsDetail');
+                window.scrollTo(0, 0);
+            };
+            const handleServiceClick = (serviceItem) => {
+                setSelectedService(serviceItem);
+                setCurrentPage('serviceDetail');
+                window.scrollTo(0, 0);
+            };
+            
+            const renderPage = () => {
+                switch (currentPage) {
+                    case 'newsList':
+                        return <NewsListPage newsData={allNews} onNewsClick={handleNewsClick} />;
+                    case 'services':
+                        return <ServicesPage onServiceClick={handleServiceClick} />;
+                    case 'personnel':
+                        return <PersonnelPage />;
+                    case 'contact':
+                        return <ContactPage />;
+                    case 'ita':
+                        return <ITAPage />;
+                    case 'newsDetail':
+                        return <NewsDetailPage news={selectedNews} />;
+                    case 'serviceDetail':
+                        return <ServiceDetailPage service={selectedService} />;
+                    case 'searchNews':
+                        return <SearchNewsPage newsData={allNews} onNewsClick={handleNewsClick} />;
+                    case 'meetingSchedule':
+                        return <MeetingSchedulePage />;
+                    default:
+                        return <HomePage onNavigate={navigate} />;
+                }
+            };
+
+            return (
+                <div className="container page-container">
+                    <Header onNavigate={navigate} showBackButton={currentPage !== 'home'} />
+                    <NewsTicker news={allNews || []} onNewsClick={handleNewsClick} />
+                    <main>{renderPage()}</main>
+                    {currentPage === 'home' && <DetailedFooter />}
+                    {currentPage !== 'home' && <SimpleFooter />}
+                </div>
+            );
+        }
+
+        function HomePage({ onNavigate }) { return ( <React.Fragment> <DirectorSection /> <div className="content-card p-3"> <div className="row g-3 justify-content-center"> {navLinks.map(link => ( <div className="col-6 col-md-4" key={link.id}> <a href={link.href || '#'} onClick={(e) => { if (!link.href) { e.preventDefault(); onNavigate(link.id); } }} target={link.href ? '_blank' : '_self'} rel={link.href ? 'noopener noreferrer' : null} className="content-card nav-grid-card h-100"> <i className={link.icon}></i> <h5>{link.title}</h5> </a> </div> ))} </div> </div> </React.Fragment> ); }
+        
+        function DirectorSection() { return ( <div className="content-card"> <div className="row g-4 align-items-center text-center text-md-start"> <div className="col-md-3 d-flex justify-content-center"> <img src={directorData.img} alt={directorData.name} className="director-image" /> </div> <div className="col-md-9"> <h2 className="section-title mb-2">{directorData.name}</h2> <h5 className="text-primary mb-3">{directorData.title}</h5> <p className="text-muted">{directorData.message}</p> </div> </div> </div> ); }
+        
+        function NewsListPage({ newsData, onNewsClick }) {
+             return (
+                <div className="content-card">
+                    <h2 className="section-title">ข่าวประชาสัมพันธ์</h2>
+                    <div className="row g-4">
+                        {Array.isArray(newsData) && newsData.map(item => (
+                            <div className="col-md-6 col-lg-4" key={item.id} onClick={() => onNewsClick(item)}>
+                                <div className="news-grid-item">
+                                    <img src={item.thumbnail_url} alt={item.title} className="news-grid-image" />
+                                    <div className="news-grid-content">
+                                        <p>{item.title}</p>
+                                        <small>{new Date(item.published_date).toLocaleDateString('th-TH', {
+                                            year: 'numeric', month: 'long', day: 'numeric'
+                                        })}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        function NewsDetailPage({ news }) { 
+            if (!news) return null;
+            return ( 
+                <div className="content-card">
+                    <h2 className="section-title">{news.title}</h2>
+                    <small className="text-muted d-block mb-3">{new Date(news.published_date).toLocaleDateString('th-TH', {
+                        year: 'numeric', month: 'long', day: 'numeric'
+                    })}</small>
+                    <div className="text-center mb-4">
+                        <img src={news.thumbnail_url} alt={news.title} className="img-fluid rounded mb-3" style={{ maxHeight: '500px', objectFit: 'cover' }} />
+                    </div>
+                    <div dangerouslySetInnerHTML={{ __html: news.content.replace(/\n/g, '<br />') }}></div>
+                </div> 
+            ); 
+        }
+
+        function ServiceDetailPage({ service }) {
+            if (!service) return null;
+            return (
+                 <div className="content-card">
+                    <h2 className="section-title">{service.title}</h2>
+                    <div className="text-center mb-4">
+                        <img src={service.images[0]} alt={service.title} className="img-fluid rounded mb-3" style={{ maxHeight: '500px', objectFit: 'cover' }} />
+                    </div>
+                    <p>{service.description}</p>
+                </div> 
+            );
+        }
+
+        function ServicesPage({ onServiceClick }) { return ( <div id="services" className="content-card"> <h2 className="section-title">บริการของเรา</h2> <div className="row g-3"> {servicesData.map(service => ( <div className="col-6 col-md-4 col-lg-3 service-card-wrapper" key={service.id} onClick={() => onServiceClick(service)}> <div className="service-card-inner"> <i className={`${service.icon} mb-2`}></i> <p className="fw-bold mb-0">{service.title}</p> </div> </div> ))} </div> </div> ); }
+        
+        function PersonnelPage() { return ( <div id="personnel" className="content-card"> <h2 className="section-title">บุคลากรในโรงพยาบาล</h2> <div className="text-center mb-5"> <img src={personnelData.director.img} alt={personnelData.director.name} className="director-image mb-3" /> <h4 className="fw-bold mb-0">{personnelData.director.name}</h4> <p className="text-primary">{personnelData.director.title}</p> </div> {personnelData.departments.map(dept => ( <div key={dept.name} className="mb-5"> <h3 className="section-subtitle border-bottom pb-2 mb-4">{dept.name}</h3> <div className="row g-4 justify-content-center"> {dept.members.map(member => ( <div className="col-6 col-md-4 col-lg-3" key={member.name}> <div className="personnel-card-inner"> <img src={member.img} alt={member.name} className="mb-2" /> <p className="fw-bold mb-0">{member.name}</p> <small className="text-primary">{member.specialty}</small> </div> </div> ))} </div> </div> ))} </div> ); }
+        
+        function ContactPage() { return ( <div id="contact" className="content-card"> <div className="row g-4 align-items-center"> <div className="col-lg-6"> <h2 className="section-title">ติดต่อและที่ตั้ง</h2> <p className="text-muted"><i className="bi bi-geo-alt-fill me-2 text-primary"></i>308 หมู่ 7 ถนนลำพูน-ลี้ ตำบลบ้านโฮ่ง อำเภอบ้านโฮ่ง ลำพูน 51130</p> <p className="text-muted"><i className="bi bi-telephone-fill me-2 text-primary"></i>053-980-377</p> <p className="text-muted"><i className="bi bi-envelope-fill me-2 text-primary"></i>banhonghospital@yahoo.com</p> </div> <div className="col-lg-6"> <div className="contact-map"> <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3793.181829026338!2d98.81602781534405!3d18.06173198767283!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30da017a58b6b1b3%3A0x80544f368b31741!2sBan%20Hong%20Hospital!5e0!3m2!1sen!2sth!4v1678886450123!5m2!1sen!2sth" loading="lazy" referrerPolicy="no-referrer-when-downgrade"> </iframe> </div> </div> </div> </div> ); }
+        
+        function ITAPage() { const [selectedYear, setSelectedYear] = useState('2568'); const years = Object.keys(itaDataByYear).sort((a, b) => b - a); return ( <div id="ita" className="content-card"> <h2 className="section-title">เอกสาร ITA</h2> <div className="btn-group flex-wrap mb-4" role="group"> {years.map(year => ( <button key={year} type="button" className={`btn m-1 ${selectedYear === year ? 'btn-primary' : 'btn-outline-primary'}`} onClick={() => setSelectedYear(year)}> พ.ศ. {year} </button> ))} </div> <div className="mt-4"> <div className="accordion" id={`accordionYear${selectedYear}`}> {(itaDataByYear[selectedYear] || []).map((moitItem, index) => ( <div className="accordion-item" key={index}> <h2 className="accordion-header" id={`heading${selectedYear}-${index}`}> <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target={`#collapse${selectedYear}-${index}`} aria-expanded="false" aria-controls={`collapse${selectedYear}-${index}`}> <strong>{moitItem.moit}</strong> </button> </h2> <div id={`collapse${selectedYear}-${index}`} className="accordion-collapse collapse" aria-labelledby={`heading${selectedYear}-${index}`} data-bs-parent={`#accordionYear${selectedYear}`}> <div className="accordion-body"> {moitItem.subtopics.map(sub => ( <div key={sub.id} className="mb-3"> <h6>{sub.id} {sub.title}</h6> <div className="list-group"> {sub.documents.map(doc => ( <a href={doc.link} key={doc.title} download target="_blank" rel="noopener noreferrer" className="list-group-item list-group-item-action d-flex justify-content-between align-items-center"> <span> <i className="bi bi-file-earmark-pdf-fill text-danger me-2"></i> {doc.title} </span> <span className="badge bg-secondary rounded-pill">PDF</span> </a> ))} </div> </div> ))} </div> </div> </div> ))} {(itaDataByYear[selectedYear] || []).length === 0 && <p className="text-muted text-center">ไม่มีเอกสารสำหรับปีนี้</p>} </div> </div> </div> ); }
+        
+        function MeetingSchedulePage() { const today = new Date(); today.setHours(0, 0, 0, 0); const upcomingBookings = initialRoomBookings.filter(booking => new Date(booking.date) >= today).sort((a, b) => new Date(a.date) - new Date(b.date)); return ( <div className="content-card"> <h2 className="section-title">ตารางการใช้ห้องประชุม</h2> <div className="table-responsive"> <table className="table table-hover"> <thead> <tr> <th>ห้องประชุม</th> <th>วันที่</th> <th>เวลา</th> <th>ผู้จอง/ฝ่าย</th> </tr> </thead> <tbody> {upcomingBookings.length > 0 ? upcomingBookings.map(booking => ( <tr key={booking.id}> <td>{booking.room}</td> <td>{booking.date}</td> <td>{booking.time}</td> <td>{booking.bookedBy}</td> </tr> )) : ( <tr><td colSpan="4" className="text-center text-muted">ไม่มีการจองห้องประชุมในเร็วๆ นี้</td></tr> )} </tbody> </table> </div> </div> ); }
+        
+        function SearchNewsPage({ newsData, onNewsClick }) { 
+            const [searchTerm, setSearchTerm] = useState(''); 
+            const [keywords, setKeywords] = useState([]); 
+            const [searchResults, setSearchResults] = useState([]); 
+            const [searched, setSearched] = useState(false); 
+            const handleSearch = (e) => { e.preventDefault(); setSearched(true); const currentKeywords = searchTerm.trim().toLowerCase().split(/\s+/).filter(k => k); setKeywords(currentKeywords); if (currentKeywords.length === 0) { setSearchResults([]); return; } const scoredResults = newsData.map(news => { let score = 0; const lowerTitle = news.title.toLowerCase(); const lowerContent = news.content.toLowerCase(); currentKeywords.forEach(keyword => { if (lowerTitle.includes(keyword)) score += 2; if (lowerContent.includes(keyword)) score += 1; }); return { ...news, score }; }).filter(news => news.score > 0).sort((a, b) => b.score - a.score); setSearchResults(scoredResults); }; 
+            const HighlightedText = ({ text, highlightKeywords }) => { if (!highlightKeywords || highlightKeywords.length === 0 || !text) { return <span>{text}</span>; } const escapedKeywords = highlightKeywords.map(k => k.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')); const regex = new RegExp(`(${escapedKeywords.join('|')})`, 'gi'); const parts = text.split(regex); return ( <span> {parts.map((part, i) => regex.test(part) ? <mark key={i}>{part}</mark> : <span key={i}>{part}</span> )} </span> ); }; 
+            const generateSnippet = (content, highlightKeywords) => { if (!highlightKeywords || highlightKeywords.length === 0) { return content.substring(0, 150) + '...'; } const lowerContent = content.toLowerCase(); let firstIndex = -1; for (const keyword of highlightKeywords) { const index = lowerContent.indexOf(keyword.toLowerCase()); if (index !== -1) { if (firstIndex === -1 || index < firstIndex) { firstIndex = index; } } } if (firstIndex === -1) return content.substring(0, 150) + '...'; const start = Math.max(0, firstIndex - 40); const end = Math.min(content.length, firstIndex + 110); let snippet = content.substring(start, end); if (start > 0) snippet = '...' + snippet; if (end < content.length) snippet = snippet + '...'; return snippet; }; 
+            return ( <div className="content-card"> <h2 className="section-title">ค้นหาข้อมูลข่าวสาร</h2> <form onSubmit={handleSearch}> <div className="input-group mb-4"> <input type="text" className="form-control" placeholder="พิมพ์คำค้นหา เช่น วัคซีน ฟรี..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} /> <button className="btn btn-primary" type="submit"> <i className="bi bi-search me-2"></i>ค้นหา </button> </div> </form> {searched && ( <div> <p className="text-muted">ผลการค้นหาสำหรับ "{keywords.join(' ')}" ({searchResults.length} รายการ)</p> <hr/> {searchResults.length > 0 ? ( <div> {searchResults.map(news => ( <div key={news.id} className="search-result-item mb-4 pb-4 border-bottom"> <a href="#" onClick={(e) => {e.preventDefault(); onNewsClick(news);}} className="text-decoration-none"> <h5 className="text-primary"><HighlightedText text={news.title} highlightKeywords={keywords} /></h5> </a> <small className="d-block text-muted mb-2">{new Date(news.published_date).toLocaleDateString('th-TH')}</small> <p className="mb-1"> <HighlightedText text={generateSnippet(news.content, keywords)} highlightKeywords={keywords} /> </p> </div> ))} </div> ) : ( <p className="text-center text-muted mt-3">ไม่พบข้อมูลที่ตรงกับการค้นหา</p> )} </div> )} </div> ); 
+        }
+
+        function NewsTicker({ news, onNewsClick }) { return ( <div className="news-ticker-container"> <div className="ticker-label"> <i className="bi bi-megaphone-fill me-2"></i> ข่าวล่าสุด </div> <div className="ticker-content-wrapper"> <div className="ticker-content"> {[...news, ...news].map((item, index) => ( <span key={`${item.id}-${index}`} className="ticker-item" onClick={() => onNewsClick(item)}> {item.title} </span> ))} </div> </div> </div> ); }
+        
+        function Header({ onNavigate, showBackButton }) { return ( <header className="content-card site-header"> <div onClick={() => onNavigate('home')} className="navbar-brand d-flex align-items-center" style={{ cursor: 'pointer' }}> <img src="https://img5.pic.in.th/file/secure-sv1/Untitled-design-1fb1ef09c2edc320e.png" alt="Logo โรงพยาบาลบ้านโฮ่ง" style={{ height: '90px', marginRight: '20px' }} /> <div> <div style={{ fontSize: '1.75rem', color: 'var(--primary-color)', fontWeight: 'bold' }}>โรงพยาบาลบ้านโฮ่ง</div> <div style={{ color: 'red', fontSize: '1.2rem', fontWeight: 'bold' }}>Banhong Hospital</div> </div> </div> {showBackButton && <button onClick={() => onNavigate('home')} className="btn btn-outline-primary"><i className="bi bi-arrow-left me-2"></i>กลับหน้าหลัก</button>} </header> ); }
+        
+        function DetailedFooter() { return ( <footer className="content-card site-footer"> <div className="row"> <div className="col-md-8"> <h5 className="fw-bold">โรงพยาบาลบ้านโฮ่ง</h5> <p className="text-muted mb-1">308 หมู่ 7 ถนนลำพูน-ลี้ ตำบลบ้านโฮ่ง อำเภอบ้านโฮ่ง ลำพูน 51130</p> <p className="text-muted mb-1"><strong>โทร:</strong> 053-980-377</p> <p className="text-muted"><strong>E-mail:</strong> banhonghospital@yahoo.com</p> </div> <div className="col-md-4 text-center"> <h6 className="fw-bold">ติดต่อ Admin (Line)</h6> <img src="https://img5.pic.in.th/file/secure-sv1/b80f73ef-8780-4bef-970d-4b2fbba90dba.jpg" alt="Line QR Code" className="img-fluid rounded" style={{ maxWidth: '150px', margin: '0 auto' }} /> </div> </div> <hr/> <p className="mb-0 text-center text-muted">© 2025 โรงพยาบาลบ้านโฮ่ง. All Rights Reserved.</p> </footer> ); }
+        
+        function SimpleFooter() { return ( <footer className="content-card simple-footer"> <p className="mb-0 text-muted">© 2025 โรงพยาบาลบ้านโฮ่ง. All Rights Reserved.</p> </footer> ); }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
